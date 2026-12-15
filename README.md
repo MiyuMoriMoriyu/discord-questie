@@ -8,6 +8,10 @@ It reads Discord's own list of detectable games, so new games show up as soon as
 
 Faking quests is against Discord's rules for quests. Discord can take back rewards or act on accounts that use tools like this.
 
+## Download
+
+Get **QuestCompleter-1.0.0.zip** from the [latest release](../../releases/latest) and unzip it anywhere.
+
 ## What you need
 
 - Windows 10 or 11
