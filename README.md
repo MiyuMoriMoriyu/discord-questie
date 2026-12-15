@@ -1,5 +1,7 @@
 and yeah this works for phoenix or sunbird
 
+it just fakes you having the game open, no injection
+
 # Quest Completer
 
 Finishes Discord's **"play a game for X minutes"** quests without the game. It starts a small stand-in program that Discord takes for the game, so the quest bar fills while the stand-in runs.
