@@ -1,0 +1,4 @@
+cache/
+games/
+__pycache__/
+*.pyc

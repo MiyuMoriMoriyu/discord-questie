@@ -1,0 +1,41 @@
+# Quest Completer
+
+Finishes Discord's **"play a game for X minutes"** quests without the game. It starts a small stand-in program that Discord takes for the game, so the quest bar fills while the stand-in runs.
+
+It reads Discord's own list of detectable games, so new quest games work the day they're added. No hand-kept game list.
+
+## Use at your own risk
+
+Faking quests is against Discord's rules for quests. Discord can take back rewards or act on accounts that use tools like this.
+
+## What you need
+
+- Windows 10 or 11
+- [Python](https://www.python.org/downloads/) 3.9 or newer
+- The .NET Framework 4 compiler that comes with Windows (`csc.exe`). The stand-in program is built from `src\stub.cs` the first time you run the tool.
+
+## Use
+
+1. Accept the quest in Discord.
+2. Double-click **Quest Completer.cmd**.
+3. Type the game's name and pick it from the list. A stand-in window opens.
+4. Watch the quest bar in Discord. When the quest is done, close the stand-in window.
+
+## Which games work
+
+Discord recognises games in two ways, and the list shows which one each game uses:
+
+- **Most games:** Discord looks for the game's program name. The stand-in gets that name in the tool's own `games` folder, so nothing needs to be installed.
+- **"(from its Steam folder)":** some games, mostly Steam-only ones, have no program name in Discord's list. Discord spots them by their Steam install folder instead, so these only work if the game is **installed on Steam**. The stand-in is placed in the game's folder as `quest-stand-in.exe` and deleted again as soon as its window closes (or the next time the tool starts, if the PC turned off first). **Close it before you start the real game**, especially games with anti-cheat.
+- **"(can't be faked)":** Discord only knows these games from the real thing.
+
+Only desktop play quests work. Video, stream, console and Activity quests don't.
+
+Tested on Discord's Windows app. Discord can change how it detects games at any time.
+
+## Files
+
+- `quest.py`: the tool
+- `src\stub.cs`: the stand-in program
+- `cache\`: Discord's game list (refreshed every 6 hours) and the built stand-in, made on first run
+- `games\`: the stand-ins for program-name games, made as you use it
