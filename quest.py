@@ -163,7 +163,10 @@ def launch(app):
         say(f"  {app['name']} is already running.", RED)
         return
     env = dict(os.environ, QUEST_GAME=app["name"])
-    args = shlex.split(exe.get("arguments", ""), posix=False)
+    try:
+        args = shlex.split(exe.get("arguments") or "", posix=False)
+    except ValueError:
+        args = []
     subprocess.Popen([str(target), *args], cwd=folder, env=env, creationflags=subprocess.CREATE_NEW_CONSOLE)
     say(f"  Started {app['name']} ({'/'.join(parts)}).", GREEN)
     say("  Keep its window open until Discord says the quest is done, then close it.", DIM)

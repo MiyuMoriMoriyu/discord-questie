@@ -2,7 +2,7 @@
 
 Finishes Discord's **"play a game for X minutes"** quests without the game. It starts a small stand-in program that Discord takes for the game, so the quest bar fills while the stand-in runs.
 
-It reads Discord's own list of detectable games, so new quest games work the day they're added. No hand-kept game list.
+It reads Discord's own list of detectable games, so new games show up as soon as Discord adds them. No hand-kept game list.
 
 ## Use at your own risk
 
@@ -23,7 +23,7 @@ Faking quests is against Discord's rules for quests. Discord can take back rewar
 
 ## Which games work
 
-Discord recognises games in two ways, and the list shows which one each game uses:
+The list shows how each game can be faked:
 
 - **Most games:** Discord looks for the game's program name. The stand-in gets that name in the tool's own `games` folder, so nothing needs to be installed.
 - **"(from its Steam folder)":** some games, mostly Steam-only ones, have no program name in Discord's list. Discord spots them by their Steam install folder instead, so these only work if the game is **installed on Steam**. The stand-in is placed in the game's folder as `quest-stand-in.exe` and deleted again as soon as its window closes (or the next time the tool starts, if the PC turned off first). **Close it before you start the real game**, especially games with anti-cheat.
