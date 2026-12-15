@@ -4,6 +4,13 @@ Finishes Discord's **"play a game for X minutes"** quests without the game. It s
 
 It reads Discord's own list of detectable games, so new games show up as soon as Discord adds them. No hand-kept game list.
 
+## It never touches Discord
+
+- No injecting into Discord, no plugins, no console scripts, no changes to Discord's files.
+- It never asks for, reads or uses your Discord login or token.
+- The only thing it gets from Discord is the public list of detectable games (`discord.com/api/v9/applications/detectable`), which needs no login.
+- All it does is start a small program with the right name in the right folder. Discord notices it the same way it notices any game you start.
+
 ## Use at your own risk
 
 Faking quests is against Discord's rules for quests. Discord can take back rewards or act on accounts that use tools like this.
